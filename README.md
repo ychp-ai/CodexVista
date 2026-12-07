@@ -126,6 +126,8 @@ GPT-6.1 Sol 于 2026-10-08 按[官方模型定价](https://developers.openai.com
 
 2026-11-18 复核公开单价并收录 GPT-6.2 Astra 和 Sol。每百万 Token 的输入 / 缓存输入 / 输出标准价分别为 $8 / $0.40 / $40 和 $2 / $0.10 / $10。[GPT-6.2 Astra 官方定价](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [GPT-6.2 Sol 官方定价](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 
+GPT-5.6 Sol（含别名 `gpt-5.6`）的优惠已结束，现按每百万 Token $5 / $0.50 / $30 的输入 / 缓存输入 / 输出标准价估算，历史用量也使用同一标准价。[GPT-5.6 Sol 官方定价](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
+
 设置还提供额度提醒、来源健康状态、自动刷新、清空并重抓、软件更新、第一次订阅时间、套餐与模型费用说明。五类设置及截图见[功能说明](docs/FEATURES.md#提醒与个性化设置)。
 
 ## 系统要求
@@ -151,17 +153,11 @@ CodexVista 依赖本机 Codex 产生的使用记录。如果尚未使用 Codex�
 
 ### 首次打开
 
-当前安装包尚未使用 Apple Developer ID 签名和公证。首次启动时，请在 Finder 的“应用程序”中右键 CodexVista，选择“打开”，然后在系统提示中再次确认。无需关闭 macOS 的全局安全设置。
+当前安装包尚未使用 Apple Developer ID 签名和公证。首次打开时，如果 macOS 提示无法验证开发者，请先确认 DMG 来自本项目的 GitHub Releases 并通过随包 SHA-256 校验，然后在“系统设置 → 隐私与安全性”中选择“仍要打开”。无需修改全局安全设置。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
 
 发布构建使用完整 App 的临时签名（ad-hoc），并在打包前验证两种芯片架构的签名与应用标识，避免旧安装包签名不完整造成同一目录权限连续弹窗。临时签名不具备跨版本稳定身份，升级后系统仍可能要求重新授权；它也不替代 Developer ID 签名与公证。
 
-如果系统提示“应用已损坏”，请先确认 DMG 来自本项目的 GitHub Releases，再执行：
-
-```bash
-xattr -dr com.apple.quarantine /Applications/CodexVista.app
-```
-
-如果没有安装到“应用程序”文件夹，请将路径替换为 `CodexVista.app` 的实际位置。
+若系统提示应用已损坏或不安全，请勿强行打开。重新下载并校验；若仍有警告，请停止安装。
 
 ## 开始使用
 

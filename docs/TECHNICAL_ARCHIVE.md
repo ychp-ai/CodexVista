@@ -425,7 +425,7 @@ Guardian 的“命令权限检查”属于内部任务：其 Token 保留在工�
 
 当前每日用量采用 UTC 日期边界，以尽量接近 Codex 服务端日统计。UI 的周期访问按稳定 ID 查找并提供零值回退，避免加载中或不完整数据造成数组越界。
 
-`ModelPricingCatalog` 内置 API 标准单价，最近一次公开价格核对为 2026-11-18。GPT-6.2 Astra 的输入 / 缓存输入 / 输出价格为 8 / 0.4 / 40，GPT-6.2 Sol 为 2 / 0.1 / 10，GPT-6.1 Terra 为 1 / 0.05 / 5，GPT-6.1 Sol 为 2 / 0.1 / 10，GPT-6 Astra 为 10 / 1 / 50，GPT-6 Sol 为 2 / 0.2 / 10，GPT-6 Luna 为 0.1 / 0.01 / 0.5，单位为美元每百万 Token。GPT-5.6 Sol（别名 `gpt-5.6`）的 4 / 0.4 / 20 为截至 2026-11-30 的公开优惠价。[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) · [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) · [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) · [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) · [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) · [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
+`ModelPricingCatalog` 内置 API 标准单价，最近的价格更新为 2026-12-07。GPT-6.2 Astra 的输入 / 缓存输入 / 输出价格为 8 / 0.4 / 40，GPT-6.2 Sol 为 2 / 0.1 / 10，GPT-6.1 Terra 为 1 / 0.05 / 5，GPT-6.1 Sol 为 2 / 0.1 / 10，GPT-6 Astra 为 10 / 1 / 50，GPT-6 Sol 为 2 / 0.2 / 10，GPT-6 Luna 为 0.1 / 0.01 / 0.5，单位为美元每百万 Token。GPT-5.6 Sol（别名 `gpt-5.6`）的优惠已结束，估算统一使用标准价 5 / 0.5 / 30，不按历史日期切换价格。[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) · [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) · [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) · [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) · [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) · [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol)
 
 目录同时保留 GPT-5.6 Terra / Luna、GPT-5.5 和 GPT-5.4 / Mini 的单价，用于估算历史用量。设置页以可滚动表格展示 14 个模型、核对日期和官方价格链接，单价保留必要的三位小数，例如 GPT-5.4 Mini 的缓存输入为 $0.075。`gpt-5.3-codex-spark`、`codex-auto-review`、`Unknown Model` 及其他未收录独立价格的模型使用 GPT-5.5 参考价，计入总额并以 `≈` 标记。[Codex 模型说明](https://learn.chatgpt.com/docs/models) · [GPT-5.6 Terra](https://developers.openai.com/api/docs/models/gpt-5.6-terra) · [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna) · [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5) · [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4) · [GPT-5.4 Mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
@@ -594,11 +594,7 @@ GitHub Actions 手动发布流程：
 
 GitHub 已为每个 Release 标签自动提供 ZIP 和 tar.gz 源码快照，因此工作流不再上传重复的自定义源码包，也不再生成与 DMG 独立校验文件内容重叠的 `SHA256SUMS.txt`。更新已有 Release 时会清理这些旧附件。
 
-当前 DMG 未使用 Developer ID 签名或 Apple 公证。用户首次打开可能需要右键选择“打开”，或对可信下载执行：
-
-```bash
-xattr -dr com.apple.quarantine /Applications/CodexVista.app
-```
+当前 DMG 未使用 Developer ID 签名或 Apple 公证。可信下载通过 SHA-256 校验后，如首次启动提示无法验证开发者，可在“系统设置 → 隐私与安全性”中选择“仍要打开”；不要绕过应用损坏或恶意软件警告。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
 
 正式无警告分发需要 Apple Developer Program、Developer ID Application 签名和公证。
 

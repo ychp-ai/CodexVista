@@ -1304,7 +1304,7 @@ private struct ModelPricingExplanationView: View {
                 Text("标准 API 价格 · 每 100 万 Token")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text("最近价格核对：\(ModelPricingCatalog.lastVerifiedDate)")
+                Text("最近价格更新：\(ModelPricingCatalog.lastUpdatedDate)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -1332,7 +1332,7 @@ private struct ModelPricingExplanationView: View {
                 Text("费用按未缓存输入、缓存输入、可见输出和推理输出分别估算，推理 Token 按输出价格计算。")
                 Text("已收录模型按当前公开单价估算，包含历史用量。")
                 Text("Spark 暂无公开 API 定价，表中 ≈ 为 GPT-5.5 参考价；codex-auto-review 等未收录独立价格的模型也按此估算。")
-                Text("GPT-5.6 Sol（别名 gpt-5.6）当前优惠价有效至 2026-11-30。")
+                Text("别名 gpt-5.6 使用 GPT-5.6 Sol 的标准价。")
                 Text("未计入长上下文、缓存写入、快速 / Ultrafast 模式和工具调用等无法从聚合数据可靠还原的附加费用。")
                 Text("该结果仅用于理解 API 等值规模，不代表 Codex 订阅的实际账单。")
             }

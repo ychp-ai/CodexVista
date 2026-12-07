@@ -64,7 +64,7 @@ mkdir -p "$(dirname "$OUTPUT_FILE")"
 
 1. 在下方 **Assets** 下载 \`CodexVista-macOS-unsigned.dmg\`。
 2. 打开 DMG，将 CodexVista 拖入“应用程序”文件夹。
-3. 首次启动请在 Finder 中右键 CodexVista，选择“打开”，再确认一次。
+3. 在“应用程序”中打开 CodexVista。如果系统提示无法验证开发者，请参照下方的首次打开说明。
 
 ## 从 SpendScope 升级
 
@@ -79,13 +79,9 @@ mkdir -p "$(dirname "$OUTPUT_FILE")"
 
 ## 未签名版本首次打开
 
-当前安装包尚未使用 Apple Developer ID 签名和公证。若系统提示应用“已损坏”，请先确认 DMG 来自本仓库的 GitHub Releases，再在终端执行：
+当前安装包尚未使用 Apple Developer ID 签名和公证。如果 macOS 提示无法验证开发者，请先确认 DMG 来自本仓库的 GitHub Releases 并通过下方的 SHA-256 校验，再前往“系统设置 → 隐私与安全性”，选择“仍要打开”。[Apple 官方说明](https://support.apple.com/zh-cn/102445)
 
-\`\`\`bash
-xattr -dr com.apple.quarantine /Applications/CodexVista.app
-\`\`\`
-
-不要对来源不明的 App 执行此命令。
+若系统提示应用已损坏或不安全，请勿强行打开。重新下载并校验；若仍有警告，请停止安装。
 
 ## 附件说明
 

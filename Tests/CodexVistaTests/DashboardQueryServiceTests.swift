@@ -976,7 +976,7 @@ final class DashboardQueryServiceTests: XCTestCase {
             ).subscriptionCycleUsage.first
         )
 
-        XCTAssertEqual(try XCTUnwrap(cycle.estimatedCostUSD), 171.0005, accuracy: 0.000_001)
+        XCTAssertEqual(try XCTUnwrap(cycle.estimatedCostUSD), 242.2005, accuracy: 0.000_001)
         XCTAssertEqual(cycle.unpricedModelCount, 0)
         XCTAssertEqual(cycle.referencePricedModelCount, 1)
         XCTAssertEqual(cycle.modelEntries.count, 3)
@@ -1062,8 +1062,8 @@ final class DashboardQueryServiceTests: XCTestCase {
         XCTAssertEqual(sol.visibleOutputTokens, 50)
         XCTAssertEqual(sol.reasoningTokens, 50)
         XCTAssertEqual(sol.share, 2.0 / 3.0, accuracy: 0.000_001)
-        XCTAssertEqual(try XCTUnwrap(sol.estimatedCostUSD), 0.00222, accuracy: 0.000_001)
-        XCTAssertEqual(try XCTUnwrap(day.estimatedCostUSD), 0.00272, accuracy: 0.000_001)
+        XCTAssertEqual(try XCTUnwrap(sol.estimatedCostUSD), 0.003275, accuracy: 0.000_001)
+        XCTAssertEqual(try XCTUnwrap(day.estimatedCostUSD), 0.003775, accuracy: 0.000_001)
         XCTAssertEqual(day.referencePricedModelCount, 1)
         XCTAssertEqual(day.unpricedModelCount, 0)
         XCTAssertEqual(day.modelEntries.reduce(0) { $0 + $1.totalTokens }, day.total)
@@ -2096,7 +2096,7 @@ final class DashboardQueryServiceTests: XCTestCase {
         XCTAssertEqual(ranking.entries.first?.reasoningTokens, 4_000_000)
         XCTAssertEqual(
             try XCTUnwrap(ranking.entries.first?.estimatedCostUSD),
-            144.8,
+            216,
             accuracy: 0.000_001
         )
         XCTAssertEqual(
@@ -2109,7 +2109,7 @@ final class DashboardQueryServiceTests: XCTestCase {
             0.0005,
             accuracy: 0.000_001
         )
-        XCTAssertEqual(ranking.estimatedCostUSD, 171.0005, accuracy: 0.000_001)
+        XCTAssertEqual(ranking.estimatedCostUSD, 242.2005, accuracy: 0.000_001)
         XCTAssertEqual(ranking.unpricedModelCount, 0)
         XCTAssertEqual(ranking.referencePricedModelCount, 1)
     }
@@ -2124,7 +2124,7 @@ final class DashboardQueryServiceTests: XCTestCase {
             ("gpt-6.1-terra", 1, 0.05, 5),
             ("gpt-6-sol", 2, 0.2, 10),
             ("gpt-6-luna", 0.1, 0.01, 0.5),
-            ("gpt-5.6-sol", 4, 0.4, 20),
+            ("gpt-5.6-sol", 5, 0.5, 30),
             ("gpt-5.6-terra", 2, 0.2, 12),
             ("gpt-5.6-luna", 0.2, 0.02, 1.2),
             ("gpt-5.5", 5, 0.5, 30),
@@ -2300,20 +2300,20 @@ final class DashboardQueryServiceTests: XCTestCase {
 
         XCTAssertEqual(reply.totalTokens, 14_000_100)
         let cost = try XCTUnwrap(reply.estimatedCostBreakdown)
-        XCTAssertEqual(cost.cachedInputUSD, 1, accuracy: 0.000_001)
-        XCTAssertEqual(cost.visibleOutputUSD, 72, accuracy: 0.000_001)
-        XCTAssertEqual(cost.reasoningUSD, 92, accuracy: 0.000_001)
-        XCTAssertEqual(cost.uncachedInputUSD, 6.0005, accuracy: 0.000_001)
-        XCTAssertEqual(cost.totalUSD, 171.0005, accuracy: 0.000_001)
+        XCTAssertEqual(cost.cachedInputUSD, 1.2, accuracy: 0.000_001)
+        XCTAssertEqual(cost.visibleOutputUSD, 102, accuracy: 0.000_001)
+        XCTAssertEqual(cost.reasoningUSD, 132, accuracy: 0.000_001)
+        XCTAssertEqual(cost.uncachedInputUSD, 7.0005, accuracy: 0.000_001)
+        XCTAssertEqual(cost.totalUSD, 242.2005, accuracy: 0.000_001)
         XCTAssertEqual(reply.unpricedModelCount, 0)
         XCTAssertEqual(reply.referencePricedModelCount, 1)
 
         let taskCost = try XCTUnwrap(conversation.estimatedCostBreakdown)
-        XCTAssertEqual(taskCost.cachedInputUSD, 1, accuracy: 0.000_001)
-        XCTAssertEqual(taskCost.visibleOutputUSD, 72, accuracy: 0.000_001)
-        XCTAssertEqual(taskCost.reasoningUSD, 92, accuracy: 0.000_001)
-        XCTAssertEqual(taskCost.uncachedInputUSD, 6.0005, accuracy: 0.000_001)
-        XCTAssertEqual(taskCost.totalUSD, 171.0005, accuracy: 0.000_001)
+        XCTAssertEqual(taskCost.cachedInputUSD, 1.2, accuracy: 0.000_001)
+        XCTAssertEqual(taskCost.visibleOutputUSD, 102, accuracy: 0.000_001)
+        XCTAssertEqual(taskCost.reasoningUSD, 132, accuracy: 0.000_001)
+        XCTAssertEqual(taskCost.uncachedInputUSD, 7.0005, accuracy: 0.000_001)
+        XCTAssertEqual(taskCost.totalUSD, 242.2005, accuracy: 0.000_001)
         XCTAssertEqual(conversation.unpricedModelCount, 0)
         XCTAssertEqual(conversation.referencePricedModelCount, 1)
     }
